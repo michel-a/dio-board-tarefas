@@ -1,0 +1,29 @@
+ago. 03, 2025 8:08:12 PM liquibase.lockservice
+INFO: Successfully acquired change log lock
+ago. 03, 2025 8:08:12 PM liquibase.lockservice
+INFO: Successfully released change log lock
+liquibase.exception.ChangeLogParseException: Error parsing /db/changelog/db.changelog-master.yml
+	at liquibase.parser.core.yaml.YamlChangeLogParser.parse(YamlChangeLogParser.java:90)
+	at liquibase.Liquibase.getDatabaseChangeLog(Liquibase.java:408)
+	at liquibase.Liquibase.getDatabaseChangeLog(Liquibase.java:393)
+	at liquibase.Liquibase.lambda$update$1(Liquibase.java:249)
+	at liquibase.Scope.lambda$child$0(Scope.java:180)
+	at liquibase.Scope.child(Scope.java:189)
+	at liquibase.Scope.child(Scope.java:179)
+	at liquibase.Scope.child(Scope.java:158)
+	at liquibase.Liquibase.runInScope(Liquibase.java:2447)
+	at liquibase.Liquibase.update(Liquibase.java:236)
+	at liquibase.Liquibase.update(Liquibase.java:221)
+	at liquibase.Liquibase.update(Liquibase.java:207)
+	at liquibase.Liquibase.update(Liquibase.java:187)
+	at com.malves.persistence.migration.MigrationStrategy.executeMigration(MigrationStrategy.java:36)
+	at com.malves.Main.main(Main.java:13)
+Caused by: liquibase.exception.SetupException: Could not find directory or directory was empty for includeAll 'db/changelog/migrations/'
+	at liquibase.changelog.DatabaseChangeLog.includeAll(DatabaseChangeLog.java:643)
+	at liquibase.changelog.DatabaseChangeLog.handleChildNode(DatabaseChangeLog.java:462)
+	at liquibase.changelog.DatabaseChangeLog.load(DatabaseChangeLog.java:364)
+	at liquibase.parser.core.yaml.YamlChangeLogParser.parse(YamlChangeLogParser.java:84)
+	... 14 more
+Caused by: liquibase.exception.SetupException: Could not find directory or directory was empty for includeAll 'db/changelog/migrations/'
+	at liquibase.changelog.DatabaseChangeLog.includeAll(DatabaseChangeLog.java:634)
+	... 17 more
